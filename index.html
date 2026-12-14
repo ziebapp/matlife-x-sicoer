@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>MATLIFE × SICO</title>
+<meta name="description" content="Koncepcja kolaboracji MatLife × Sico.">
+<meta name="theme-color" content="#0A0A0B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MATLIFE × SICO">
+<meta property="og:description" content="Koncepcja kolaboracji">
+<meta property="og:url" content="https://ziebapp.github.io/matlife-x-sico/">
+<meta property="og:image" content="https://ziebapp.github.io/matlife-x-sico/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230A0A0B'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23C8F23C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100..125,400..600&display=swap">
+<style>
+:root{
+  --black:#0A0A0B; --ink:#131314; --coal:#1C1C1F; --paper:#F4F4F4; --dust:#EAEBED; --grey:#CBCBCB;
+  --mute:#6B6C70; --lime:#C8F23C;
+  --line:rgba(10,10,11,.16); --line-d:rgba(255,255,255,.16);
+  --m:16px; --gap:16px;
+  --sans:"Mona Sans",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+@media (min-width:768px){:root{--m:32px; --gap:24px}}
+@media (min-width:1200px){:root{--m:40px}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:17px; line-height:1.55;
+  font-stretch:100%; font-weight:400; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale}
+@media (min-width:768px){body{font-size:18px}}
+img{display:block; max-width:100%; height:auto}
+a{color:inherit}
+a:focus-visible{outline:2px solid currentColor; outline-offset:3px}
+p{margin:0 0 1em}
+p:last-child{margin-bottom:0}
+.wordmark{font-stretch:125%; font-weight:600; text-transform:uppercase; letter-spacing:-.01em}
+
+/* ---------- HERO: dark studio, one lamp, one pool of light ---------- */
+.hero{position:relative; container-type:inline-size; min-height:100vh; min-height:100svh; background:var(--black); color:#EDEDED;
+  overflow:hidden; display:flex; flex-direction:column; justify-content:space-between}
+.hero__title{position:relative; z-index:2; margin:0; padding:var(--m) var(--m) 0;
+  font-stretch:125%; font-weight:600; text-transform:uppercase; line-height:.84; letter-spacing:-.035em;
+  font-size:calc((100vw - 2 * var(--m)) / 4.36); font-size:calc((100cqw - 2 * var(--m)) / 4.36)}
+.hero__title span{display:block}
+@media (min-width:900px){
+  .hero__title{font-size:calc((100vw - 2 * var(--m)) / 7.93); font-size:calc((100cqw - 2 * var(--m)) / 7.93)}
+  .hero__title span{display:inline}
+}
+.hero__foot{position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center;
+  padding:0 var(--m) calc(var(--m) - 12px); font-size:12px; font-stretch:112.5%; font-weight:600; text-transform:uppercase; letter-spacing:.04em}
+.hero__foot > *{display:inline-flex; align-items:center; min-height:44px}
+.hero__foot a{text-decoration:none; gap:10px}
+.hero__foot a i{display:block; width:8px; height:8px; background:var(--lime)}
+
+.stage{position:relative; flex:1 1 auto; min-height:420px; z-index:1; pointer-events:none}
+.stage .cable{position:absolute; left:50%; top:0; width:1px; height:var(--lamp-y); background:#2A2B2F; transform:translateX(-.5px)}
+.stage .shade{position:absolute; left:50%; top:var(--lamp-y); width:44px; height:14px; margin-left:-22px; background:#2A2B2F;
+  clip-path:polygon(30% 0,70% 0,100% 100%,0 100%)}
+.light{position:absolute; inset:0}
+.light .bulb{position:absolute; left:50%; top:calc(var(--lamp-y) + 13px); width:30px; height:3px; margin-left:-15px; border-radius:50%;
+  background:#E9F0FA}
+.light .cone{position:absolute; left:50%; top:calc(var(--lamp-y) + 14px); height:calc(var(--pool-y) - var(--lamp-y) - 14px);
+  width:var(--pool-w); transform:translateX(-50%);
+  clip-path:polygon(calc(50% - 15px) 0, calc(50% + 15px) 0, 100% 100%, 0 100%);
+  background:linear-gradient(to bottom, rgba(205,218,236,.12), rgba(190,205,226,.04) 70%, rgba(190,205,226,0))}
+.light .pool{position:absolute; left:50%; top:var(--pool-y); width:var(--pool-w); aspect-ratio:4/1; transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side, rgba(214,225,240,.80) 0%, rgba(176,193,216,.42) 42%, rgba(140,160,188,.13) 72%, rgba(140,160,188,0) 100%)}
+.stage{--lamp-y:22%; --pool-y:76%; --pool-w:min(92vw, 760px)}
+@media (min-width:900px){.stage{--lamp-y:26%; --pool-y:80%; --pool-w:min(60vw, 920px)}}
+
+@keyframes lampOn{0%{opacity:0}10%{opacity:.75}14%{opacity:.08}24%{opacity:.9}30%{opacity:.3}42%,100%{opacity:1}}
+.light{animation:lampOn 1.5s steps(1,end) .35s both}
+@media (prefers-reduced-motion:reduce){.light{animation:none}}
+
+/* ---------- SECTIONS ---------- */
+.content{padding:0 var(--m)}
+.sec{border-top:1px solid var(--line); padding:28px 0 56px}
+.sec:first-child{border-top:0}
+.sec__head{margin-bottom:24px}
+.sec__num{display:inline-block; background:var(--black); color:var(--lime); font-size:12px; line-height:1; font-stretch:112.5%;
+  font-weight:600; letter-spacing:.04em; padding:5px 6px 5px; margin-bottom:14px}
+.sec__title{margin:0; font-stretch:125%; font-weight:600; text-transform:uppercase; letter-spacing:-.02em; line-height:.95;
+  font-size:clamp(28px, 7.4vw, 52px)}
+.sec__sub{margin:12px 0 0; font-size:14px; line-height:1.4; color:var(--mute); max-width:30ch}
+.pill{display:inline-block; vertical-align:middle; margin:14px 0 0; background:var(--lime); color:var(--black); font-size:11px; line-height:1;
+  font-stretch:112.5%; font-weight:600; text-transform:uppercase; letter-spacing:.04em; padding:6px 8px}
+@media (min-width:900px){
+  .sec{display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--gap); padding:36px 0 96px}
+  .sec__head{grid-column:1 / 6; margin:0; padding-right:var(--gap); align-self:start; position:sticky; top:36px}
+  .sec__title{font-size:clamp(28px, 3.2vw, 46px)}
+  .sec__body{grid-column:6 / 13; max-width:780px}
+}
+
+.lead{font-stretch:112.5%; font-weight:500; letter-spacing:-.02em; line-height:1.14; font-size:clamp(24px, 6.2vw, 44px); margin:0 0 .5em}
+.lead:last-child{margin:0}
+.lead + .lead{color:var(--mute)}
+
+.rows{list-style:none; margin:0; padding:0; border-bottom:1px solid var(--line)}
+.rows li{position:relative; border-top:1px solid var(--line); padding:14px 0 15px 24px}
+.rows li::before{content:""; position:absolute; left:0; top:calc(14px + .58em); width:7px; height:7px; background:var(--ink)}
+.rows--todo li::before{background:transparent; border:1px solid var(--ink); width:9px; height:9px; top:calc(14px + .52em)}
+.say{font-stretch:125%; font-weight:600; letter-spacing:-.005em; font-size:.9em; white-space:nowrap}
+.say--wrap{white-space:normal}
+
+.beat{border-top:1px solid var(--line); padding:14px 0 22px}
+.beat:last-of-type{padding-bottom:0}
+.label{display:block; font-size:12px; line-height:1.2; font-stretch:112.5%; font-weight:600; text-transform:uppercase; letter-spacing:.04em;
+  color:var(--mute); margin:0 0 10px}
+
+/* reference links (external, not embedded) */
+.refs{margin:22px 0 26px; background:var(--dust); padding:14px 14px 6px}
+.refs ul{list-style:none; margin:0; padding:0}
+.refs li + li{border-top:1px solid var(--line)}
+.refs a{display:flex; justify-content:space-between; align-items:center; min-height:48px; text-decoration:none; font-weight:500}
+.refs a span{font-stretch:112.5%}
+.refs a:hover span{text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px}
+.refs .label{margin-bottom:4px}
+
+/* ---------- COLOURS (Sico works) ---------- */
+.colors{margin-top:36px}
+figure{margin:0}
+.credit{display:block; font-size:12px; line-height:1.3; color:var(--mute); margin-top:8px}
+.work img{width:100%; max-width:560px; background:var(--dust)}
+.sets{display:grid; grid-auto-flow:column; grid-auto-columns:78%; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory;
+  margin:28px calc(-1 * var(--m)) 0; padding:0 var(--m) 4px; scroll-padding:0 var(--m); scrollbar-width:none}
+.sets::-webkit-scrollbar{display:none}
+.set{scroll-snap-align:start}
+.set__img{aspect-ratio:3/4; overflow:hidden; background:var(--dust)}
+.set__img img{width:100%; height:100%; object-fit:cover}
+.chips{display:flex; margin-top:12px}
+.chips i{display:block; width:28px; height:28px; background:var(--c)}
+.set__name{display:block; margin-top:10px; font-size:15px; line-height:1.3; font-stretch:112.5%; font-weight:600}
+@media (min-width:768px){
+  .sets{grid-auto-flow:row; grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-columns:auto; overflow:visible; margin:28px 0 0; padding:0; gap:var(--gap)}
+}
+
+/* ---------- FOOTER ---------- */
+.foot{background:var(--black); color:#EDEDED; padding:28px var(--m) calc(var(--m) + env(safe-area-inset-bottom))}
+.foot__row{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px 24px}
+.foot__mark{font-stretch:125%; font-weight:600; text-transform:uppercase; letter-spacing:-.02em; line-height:.9;
+  font-size:clamp(28px, 8vw, 64px); margin:0}
+.foot__meta{display:flex; gap:24px; align-items:center; font-size:12px; font-stretch:112.5%; font-weight:600; text-transform:uppercase; letter-spacing:.04em}
+.foot__meta a{text-decoration:none; display:inline-flex; align-items:center; gap:10px; min-height:44px}
+.foot__meta a i{display:block; width:8px; height:8px; background:var(--lime)}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <h1 class="hero__title"><span>Matlife</span> <span>×&nbsp;Sico</span></h1>
+  <div class="stage" aria-hidden="true">
+    <div class="cable"></div>
+    <div class="light"><div class="cone"></div><div class="pool"></div><div class="bulb"></div></div>
+    <div class="shade"></div>
+  </div>
+  <div class="hero__foot">
+    <span>Koncepcja kolaboracji</span>
+    <a href="#idea"><i aria-hidden="true"></i>01—06 ↓</a>
+  </div>
+</header>
+
+<main class="content">
+
+  <section class="sec" id="idea" aria-labelledby="h-idea">
+    <div class="sec__head">
+      <span class="sec__num">01</span>
+      <h2 class="sec__title" id="h-idea">Idea</h2>
+    </div>
+    <div class="sec__body">
+      <p class="lead">MatLife łączy matę i ulicę.</p>
+      <p class="lead">Z Sico robimy to samo z literami: nasza typografia spotyka jego ręczne pismo, spray i tag.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="od-sico" aria-labelledby="h-od-sico">
+    <div class="sec__head">
+      <span class="sec__num">02</span>
+      <h2 class="sec__title" id="h-od-sico">Co potrzebujemy od Sico</h2>
+      <span class="pill">Najpierw to</span>
+    </div>
+    <div class="sec__body">
+      <ul class="rows">
+        <li>Napisy marki, każdy sprayem i tagiem: <span class="say">MATLIFE</span> / <span class="say">RESPECT THE GRIND</span> / <span class="say">FIGHTWEAR</span> / <span class="say">FROM THE STREETS</span> / <span class="say">EST2019</span></li>
+        <li>Oczy z naszego logo (sygnet M w kole + ×), też sprayem i tagiem. Wzór podeślemy.</li>
+        <li>Po 2–3 podejścia do każdego napisu, żeby było z czego wybrać</li>
+        <li>Czarne na białym, matowym tle. Spray na A3 albo kartonach. Skany 600 dpi albo same arkusze, wtedy zeskanujemy sami.</li>
+        <li>Chcemy od niego zestaw elementów pod ciuchy, układy na produktach robimy u nas. Wspólnie rozkminiamy koncept wideo.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="kolekcja" aria-labelledby="h-kolekcja">
+    <div class="sec__head">
+      <span class="sec__num">03</span>
+      <h2 class="sec__title" id="h-kolekcja">Kolekcja</h2>
+    </div>
+    <div class="sec__body">
+      <ul class="rows">
+        <li>Rashguardy i spodenki z formatki z napisami i tagami Sico</li>
+        <li>Kolory: jak Sico ma pomysł na zestawy kolorów, jesteśmy otwarci. Rashe mogą iść we wszystkich kolorach z jego prac. Mi najbardziej siedzą: pomarańcz / ciepły szary / granat, kobalt / czerń / turkus oraz róż-beż / czerń / czerwień (foty niżej).</li>
+        <li>Kimono z wielkim <span class="say">MATLIFE</span> przez plecy, od mankietu do mankietu. Napis haftem, na środku oczy czaszki printem, jak sprayem.</li>
+        <li>Typo pomocnicze i mikro układy typograficzne z wrzutami graffiti i tagów Sico</li>
+        <li>Proste postery z hasłem <span class="say say--wrap">FIGHTWEAR FROM THE STREETS</span> albo samo <span class="say">FROM THE STREETS</span></li>
+        <li>Seria limitowana ok. 10 szt. z ręcznymi wrzutami, np. czacha malowana ręcznie</li>
+      </ul>
+
+      <div class="colors" aria-labelledby="h-kolory">
+        <span class="label" id="h-kolory">Kolory z prac Sico</span>
+        <figure class="work">
+          <img src="img/sico-realizacje-kolory.webp" width="683" height="698" loading="lazy" decoding="async"
+               alt="Cztery obrazy Sico w drewnianych ramach na białej ścianie: kobalt, błękit, pomarańcz, róż, krem i turkus z gestami sprayu">
+          <figcaption class="credit">prace: Sico</figcaption>
+        </figure>
+
+        <div class="sets">
+          <figure class="set">
+            <div class="set__img"><img src="img/sico-pomarancz-szary-granat.webp" width="412" height="575" loading="lazy" decoding="async"
+              alt="Obraz Sico: pomarańczowy spray na ciepłym szarym tle, ciemnogranatowy pionowy pas i mały kwadrat"></div>
+            <figcaption>
+              <span class="chips" aria-hidden="true"><i style="--c:#E2581F"></i><i style="--c:#B4AAA6"></i><i style="--c:#2C2F3D"></i></span>
+              <span class="set__name">Pomarańcz / ciepły szary / granat</span>
+              <span class="credit">prace: Sico</span>
+            </figcaption>
+          </figure>
+          <figure class="set">
+            <div class="set__img"><img src="img/sico-kobalt-czern-turkus.webp" width="364" height="507" loading="lazy" decoding="async"
+              alt="Obraz Sico: kobaltowe tło, czarne gesty pędzla i pionowy pas, mały turkusowy kwadrat"></div>
+            <figcaption>
+              <span class="chips" aria-hidden="true"><i style="--c:#0B2FD0"></i><i style="--c:#111114"></i><i style="--c:#128AA6"></i></span>
+              <span class="set__name">Kobalt / czerń / turkus</span>
+              <span class="credit">prace: Sico</span>
+            </figcaption>
+          </figure>
+          <figure class="set">
+            <div class="set__img"><img src="img/sico-roz-bez-czern-czerwien.webp" width="396" height="482" loading="lazy" decoding="async"
+              alt="Obraz Sico w drewnianej ramie: róż-beżowe tło, czarne gesty i pionowy pas, mały czerwony kwadrat"></div>
+            <figcaption>
+              <span class="chips" aria-hidden="true"><i style="--c:#CDAA9C"></i><i style="--c:#141414"></i><i style="--c:#F0321F"></i></span>
+              <span class="set__name">Róż-beż / czerń / czerwień</span>
+              <span class="credit">prace: Sico</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="wideo" aria-labelledby="h-wideo">
+    <div class="sec__head">
+      <span class="sec__num">04</span>
+      <h2 class="sec__title" id="h-wideo">Wideo</h2>
+      <p class="sec__sub">Zapowiedź kolaboracji, kręcimy w czasie produkcji ciuchów</p>
+    </div>
+    <div class="sec__body">
+      <div class="beat">
+        <span class="label">Początek</span>
+        <p>Ciemne studio, jedna lampa nad modelem i chłodny krąg światła na podłodze (referencje niżej). Na początku nie wiadomo, o co chodzi: same closeupy sprayu, faktury tkaniny, kawałków liter. Słychać tylko puszkę i marker, a lektor jak ziomal opowiada pomysł: „Wiesz, stary, chcemy pocisnąć coś grubego, bez kolorowania i rzeczy na siłę, czysty styl, surowe, bezkompromisowe printy, wzory…”. Z każdym ujęciem widać trochę więcej.</p>
+        <div class="refs">
+          <span class="label">Referencje</span>
+          <ul>
+            <li><a href="https://i.pinimg.com/736x/f4/19/31/f419318757a4e65d6c6d4a8a8d79539f.jpg" target="_blank" rel="noopener noreferrer"><span>referencja światła 1</span><b aria-hidden="true">↗</b></a></li>
+            <li><a href="https://i.pinimg.com/1200x/53/01/5a/53015a37d8a9b71ed5603430e20df4f3.jpg" target="_blank" rel="noopener noreferrer"><span>referencja światła 2</span><b aria-hidden="true">↗</b></a></li>
+            <li><a href="https://i.pinimg.com/736x/a2/9f/f0/a29ff08973cd8ac24493e1da45950d20.jpg" target="_blank" rel="noopener noreferrer"><span>referencja światła 3</span><b aria-hidden="true">↗</b></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="beat">
+        <span class="label">Koniec</span>
+        <p>Na ostatniej kwestii („…coś bez kompromisu, z ulicy, w twoim stylu, mordo”) sekundowa przebitka na miasto: mur z <span class="say">FROM THE STREETS</span>. Wracamy do studia i widać całość: model w kimonie, na którym Sico właśnie namalował wielkie <span class="say">MATLIFE</span>. Sico na szybko wrzuca na podłodze prostą czachę i swój tag. Kadr z góry, model powoli wychodzi z kadru, a na podłodze zostaje <span class="say say--wrap">MATLIFE FROM THE STREETS</span>. Na koniec nazwa kolekcji i <span class="say">COMING SOON 2027</span>.</p>
+      </div>
+      <div class="beat">
+        <span class="label">Drugi klip</span>
+        <p>Drugi klip, na później: proces od malowania formatki przez cięcie i szycie po mur z <span class="say">FROM THE STREETS</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="pozniej" aria-labelledby="h-pozniej">
+    <div class="sec__head">
+      <span class="sec__num">05</span>
+      <h2 class="sec__title" id="h-pozniej">Później</h2>
+    </div>
+    <div class="sec__body">
+      <ul class="rows">
+        <li>Ekspozycja kolekcji: rashe i kimona wiszą w rzędzie, każdy w swoim świetle z góry, jak w wideo (referencja niżej)</li>
+        <li>Alfabet Sico A–Z i 0–9 (spray, marker, cienkopis), z którego robimy font. Sico może go potem sprzedawać u siebie.</li>
+      </ul>
+      <div class="refs">
+        <span class="label">Referencja</span>
+        <ul>
+          <li><a href="https://i.pinimg.com/736x/de/1b/39/de1b395fd683996f64d13c9caf59e53a.jpg" target="_blank" rel="noopener noreferrer"><span>referencja ekspozycji</span><b aria-hidden="true">↗</b></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="do-ustalenia" aria-labelledby="h-do-ustalenia">
+    <div class="sec__head">
+      <span class="sec__num">06</span>
+      <h2 class="sec__title" id="h-do-ustalenia">Do ustalenia z Sico</h2>
+    </div>
+    <div class="sec__body">
+      <ul class="rows rows--todo">
+        <li>Wycena: napisy, udział w wideo, seria limitowana</li>
+        <li>Terminy</li>
+        <li>Prawa do napisów: ciuchy, wideo, promocja</li>
+        <li>Podpis kolekcji: <span class="say">MATLIFE × SICO</span> i gdzie jego podpis (metka, print, wideo)</li>
+        <li>Mur do przebitki: legalna ściana</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__row">
+    <p class="foot__mark">Matlife × Sico</p>
+    <div class="foot__meta">
+      <span>Koncepcja kolaboracji</span>
+      <a href="#top"><i aria-hidden="true"></i>Na górę ↑</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

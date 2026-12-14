@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>MATLIFE × SICO</title>
-<meta name="description" content="Koncepcja kolaboracji MatLife × Sico.">
+<title>MATLIFE × SICOER</title>
+<meta name="description" content="Koncepcja kolaboracji MatLife × Sicoer.">
 <meta name="theme-color" content="#0A0A0B">
 <meta property="og:type" content="website">
-<meta property="og:title" content="MATLIFE × SICO">
+<meta property="og:title" content="MATLIFE × SICOER">
 <meta property="og:description" content="Koncepcja kolaboracji">
 <meta property="og:url" content="https://ziebapp.github.io/matlife-x-sico/">
-<meta property="og:image" content="https://ziebapp.github.io/matlife-x-sico/img/og.jpg">
+<meta property="og:image" content="https://ziebapp.github.io/matlife-x-sico/img/og-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -44,14 +44,14 @@ p:last-child{margin-bottom:0}
 .wordmark{font-stretch:125%; font-weight:600; text-transform:uppercase; letter-spacing:-.01em}
 
 /* ---------- HERO: dark studio, one lamp, one pool of light ---------- */
-.hero{position:relative; container-type:inline-size; min-height:100vh; min-height:100svh; background:var(--black); color:#EDEDED;
+.hero{position:relative; container-type:inline-size; min-height:100vh; min-height:100svh; background:#040506; color:#EDEDED;
   overflow:hidden; display:flex; flex-direction:column; justify-content:space-between}
 .hero__title{position:relative; z-index:2; margin:0; padding:var(--m) var(--m) 0;
   font-stretch:125%; font-weight:600; text-transform:uppercase; line-height:.84; letter-spacing:-.035em;
-  font-size:calc((100vw - 2 * var(--m)) / 4.36); font-size:calc((100cqw - 2 * var(--m)) / 4.36)}
+  font-size:calc((100vw - 2 * var(--m)) / 4.82); font-size:calc((100cqw - 2 * var(--m)) / 4.82)}
 .hero__title span{display:block}
 @media (min-width:900px){
-  .hero__title{font-size:calc((100vw - 2 * var(--m)) / 7.93); font-size:calc((100cqw - 2 * var(--m)) / 7.93)}
+  .hero__title{font-size:calc((100vw - 2 * var(--m)) / 9.40); font-size:calc((100cqw - 2 * var(--m)) / 9.40)}
   .hero__title span{display:inline}
 }
 .hero__foot{position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center;
@@ -60,25 +60,21 @@ p:last-child{margin-bottom:0}
 .hero__foot a{text-decoration:none; gap:10px}
 .hero__foot a i{display:block; width:8px; height:8px; background:var(--lime)}
 
-.stage{position:relative; flex:1 1 auto; min-height:420px; z-index:1; pointer-events:none}
-.stage .cable{position:absolute; left:50%; top:0; width:1px; height:var(--lamp-y); background:#2A2B2F; transform:translateX(-.5px)}
-.stage .shade{position:absolute; left:50%; top:var(--lamp-y); width:44px; height:14px; margin-left:-22px; background:#2A2B2F;
-  clip-path:polygon(30% 0,70% 0,100% 100%,0 100%)}
-.light{position:absolute; inset:0}
-.light .bulb{position:absolute; left:50%; top:calc(var(--lamp-y) + 13px); width:30px; height:3px; margin-left:-15px; border-radius:50%;
-  background:#E9F0FA}
-.light .cone{position:absolute; left:50%; top:calc(var(--lamp-y) + 14px); height:calc(var(--pool-y) - var(--lamp-y) - 14px);
-  width:var(--pool-w); transform:translateX(-50%);
-  clip-path:polygon(calc(50% - 15px) 0, calc(50% + 15px) 0, 100% 100%, 0 100%);
-  background:linear-gradient(to bottom, rgba(205,218,236,.12), rgba(190,205,226,.04) 70%, rgba(190,205,226,0))}
-.light .pool{position:absolute; left:50%; top:var(--pool-y); width:var(--pool-w); aspect-ratio:4/1; transform:translate(-50%,-50%);
-  background:radial-gradient(closest-side, rgba(214,225,240,.80) 0%, rgba(176,193,216,.42) 42%, rgba(140,160,188,.13) 72%, rgba(140,160,188,0) 100%)}
-.stage{--lamp-y:22%; --pool-y:76%; --pool-w:min(92vw, 760px)}
-@media (min-width:900px){.stage{--lamp-y:26%; --pool-y:80%; --pool-w:min(60vw, 920px)}}
-
+.stage{position:absolute; inset:0; z-index:0; pointer-events:none}
+.stage img{position:absolute; left:50%; bottom:0; transform:translateX(-42.5%); max-width:none; height:auto;
+  width:min(260cqw, 125svh);
+  -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 22%);
+          mask-image:linear-gradient(to bottom, transparent 0, #000 22%)}
+@media (min-width:900px){
+  .stage img{width:min(100cqw, 160svh); transform:translateX(-50%);
+    -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 22%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+    -webkit-mask-composite:source-in;
+            mask-image:linear-gradient(to bottom, transparent 0, #000 22%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+            mask-composite:intersect}
+}
 @keyframes lampOn{0%{opacity:0}10%{opacity:.75}14%{opacity:.08}24%{opacity:.9}30%{opacity:.3}42%,100%{opacity:1}}
-.light{animation:lampOn 1.5s steps(1,end) .35s both}
-@media (prefers-reduced-motion:reduce){.light{animation:none}}
+.stage img{animation:lampOn 1.5s steps(1,end) .35s both}
+@media (prefers-reduced-motion:reduce){.stage img{animation:none}}
 
 /* ---------- SECTIONS ---------- */
 .content{padding:0 var(--m)}
@@ -123,6 +119,7 @@ p:last-child{margin-bottom:0}
 .refs a span{font-stretch:112.5%}
 .refs a:hover span{text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px}
 .refs .label{margin-bottom:4px}
+.refs__note{font-size:15px; line-height:1.45; margin:6px 0 8px; max-width:56ch}
 
 /* ---------- COLOURS (Sico works) ---------- */
 .colors{margin-top:36px}
@@ -155,11 +152,11 @@ figure{margin:0}
 <body>
 
 <header class="hero" id="top">
-  <h1 class="hero__title"><span>Matlife</span> <span>×&nbsp;Sico</span></h1>
-  <div class="stage" aria-hidden="true">
-    <div class="cable"></div>
-    <div class="light"><div class="cone"></div><div class="pool"></div><div class="bulb"></div></div>
-    <div class="shade"></div>
+  <h1 class="hero__title"><span>Matlife</span> <span>×&nbsp;Sicoer</span></h1>
+  <div class="stage">
+    <img src="img/scena-sicoer-x-matlife-2048.webp" srcset="img/scena-sicoer-x-matlife-1280.webp 1280w, img/scena-sicoer-x-matlife-2048.webp 2048w" sizes="(min-width:900px) 100vw, 300vw"
+         width="2048" height="1158" fetchpriority="high" decoding="async"
+         alt="Ciemne studio w miękkim chłodnym świetle: zawodnik w białym kimonie stoi tyłem, a obok writer w czarnej bluzie z kapturem i nadrukiem SICOER × MATLIFE maluje sprayem tag SICOER na plecach kimona, nad napisem THE GRIND">
   </div>
   <div class="hero__foot">
     <span>Koncepcja kolaboracji</span>
@@ -217,7 +214,7 @@ figure{margin:0}
         <figure class="work">
           <img src="img/sico-realizacje-kolory.webp" width="683" height="698" loading="lazy" decoding="async"
                alt="Cztery obrazy Sico w drewnianych ramach na białej ścianie: kobalt, błękit, pomarańcz, róż, krem i turkus z gestami sprayu">
-          <figcaption class="credit">prace: Sico</figcaption>
+          <figcaption class="credit">prace: Sicoer</figcaption>
         </figure>
 
         <div class="sets">
@@ -227,7 +224,7 @@ figure{margin:0}
             <figcaption>
               <span class="chips" aria-hidden="true"><i style="--c:#E2581F"></i><i style="--c:#B4AAA6"></i><i style="--c:#2C2F3D"></i></span>
               <span class="set__name">Pomarańcz / ciepły szary / granat</span>
-              <span class="credit">prace: Sico</span>
+              <span class="credit">prace: Sicoer</span>
             </figcaption>
           </figure>
           <figure class="set">
@@ -236,7 +233,7 @@ figure{margin:0}
             <figcaption>
               <span class="chips" aria-hidden="true"><i style="--c:#0B2FD0"></i><i style="--c:#111114"></i><i style="--c:#128AA6"></i></span>
               <span class="set__name">Kobalt / czerń / turkus</span>
-              <span class="credit">prace: Sico</span>
+              <span class="credit">prace: Sicoer</span>
             </figcaption>
           </figure>
           <figure class="set">
@@ -245,7 +242,7 @@ figure{margin:0}
             <figcaption>
               <span class="chips" aria-hidden="true"><i style="--c:#CDAA9C"></i><i style="--c:#141414"></i><i style="--c:#F0321F"></i></span>
               <span class="set__name">Róż-beż / czerń / czerwień</span>
-              <span class="credit">prace: Sico</span>
+              <span class="credit">prace: Sicoer</span>
             </figcaption>
           </figure>
         </div>
@@ -294,9 +291,11 @@ figure{margin:0}
         <li>Alfabet Sico A–Z i 0–9 (spray, marker, cienkopis), z którego robimy font. Sico może go potem sprzedawać u siebie.</li>
       </ul>
       <div class="refs">
-        <span class="label">Referencja</span>
+        <span class="label">Referencje</span>
+        <p class="refs__note">Dwa warianty: rzeczy wiszą w świetle z góry albo stoją na postumentach podświetlonych od dołu.</p>
         <ul>
-          <li><a href="https://i.pinimg.com/736x/de/1b/39/de1b395fd683996f64d13c9caf59e53a.jpg" target="_blank" rel="noopener noreferrer"><span>referencja ekspozycji</span><b aria-hidden="true">↗</b></a></li>
+          <li><a href="https://i.pinimg.com/736x/de/1b/39/de1b395fd683996f64d13c9caf59e53a.jpg" target="_blank" rel="noopener noreferrer"><span>referencja ekspozycji 1</span><b aria-hidden="true">↗</b></a></li>
+          <li><a href="https://i.pinimg.com/1200x/7b/94/0f/7b940fa174e29994dabd443be93eb8ba.jpg" target="_blank" rel="noopener noreferrer"><span>referencja ekspozycji 2</span><b aria-hidden="true">↗</b></a></li>
         </ul>
       </div>
     </div>
@@ -312,7 +311,7 @@ figure{margin:0}
         <li>Wycena: napisy, udział w wideo, seria limitowana</li>
         <li>Terminy</li>
         <li>Prawa do napisów: ciuchy, wideo, promocja</li>
-        <li>Podpis kolekcji: <span class="say">MATLIFE × SICO</span> i gdzie jego podpis (metka, print, wideo)</li>
+        <li>Podpis kolekcji: <span class="say">MATLIFE × SICOER</span> i gdzie jego podpis (metka, print, wideo)</li>
         <li>Mur do przebitki: legalna ściana</li>
       </ul>
     </div>
@@ -322,7 +321,7 @@ figure{margin:0}
 
 <footer class="foot">
   <div class="foot__row">
-    <p class="foot__mark">Matlife × Sico</p>
+    <p class="foot__mark">Matlife × Sicoer</p>
     <div class="foot__meta">
       <span>Koncepcja kolaboracji</span>
       <a href="#top"><i aria-hidden="true"></i>Na górę ↑</a>

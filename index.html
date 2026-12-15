@@ -6,199 +6,225 @@
 <meta name="robots" content="noindex, nofollow">
 <title>MATLIFE × SICOER</title>
 <meta name="description" content="Koncepcja kolaboracji MatLife × Sicoer.">
-<meta name="theme-color" content="#0A0A0B">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:title" content="MATLIFE × SICOER">
 <meta property="og:description" content="Koncepcja kolaboracji">
 <meta property="og:url" content="https://ziebapp.github.io/matlife-x-sicoer/">
-<meta property="og:image" content="https://ziebapp.github.io/matlife-x-sicoer/img/og-6.jpg">
+<meta property="og:image" content="https://ziebapp.github.io/matlife-x-sicoer/img/og-7.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230A0A0B'/%3E%3Crect x='5' y='5' width='6' height='6' fill='%23C8F23C'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100..125,400..600&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23C8F23C'/%3E%3Cg transform='translate(5 12.7) scale(.1043)' fill='%23131314'%3E%3Ccircle cx='50' cy='50' r='50'/%3E%3Cpolygon points='111,0 124.36,0 211,86.64 211,100 197.64,100 111,13.36'/%3E%3Cpolygon points='211,0 211,13.36 124.36,100 111,100 111,86.64 197.64,0'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="fonts/mona-sans-semiexpanded-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/mona-sans-semiexpanded-semibold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Mona Sans SemiExpanded (krój główny marki), podzbiór łaciński z polskimi znakami */
+@font-face{font-family:"ML Sans";font-weight:400;font-display:swap;src:url(fonts/mona-sans-semiexpanded-regular.woff2) format("woff2")}
+@font-face{font-family:"ML Sans";font-weight:500;font-display:swap;src:url(fonts/mona-sans-semiexpanded-medium.woff2) format("woff2")}
+@font-face{font-family:"ML Sans";font-weight:600;font-display:swap;src:url(fonts/mona-sans-semiexpanded-semibold.woff2) format("woff2")}
+
+/* zmienne z systemu strony marki (matlife-www/assets/site.css) */
 :root{
-  --black:#0A0A0B; --ink:#131314; --coal:#1C1C1F; --paper:#F4F4F4; --dust:#EAEBED; --grey:#CBCBCB;
-  --mute:#6B6C70; --lime:#C8F23C;
-  --line:rgba(10,10,11,.16); --line-d:rgba(255,255,255,.16);
-  --m:16px; --gap:16px;
-  --sans:"Mona Sans",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --black:#0A0A0B; --ink:#131314; --white:#FFFFFF; --paper:#F4F4F4; --dust:#EAEBED;
+  --mute:#707174; --mute-d:#8E8F93; --lime:#C8F23C;
+  --dl:rgba(19,19,20,.17);
+  --m:16px; --g:8px; --r:8px;
+  --out:cubic-bezier(.16,1,.3,1);
+  --sans:"ML Sans","Mona Sans",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --bg:var(--paper);
 }
-@media (min-width:768px){:root{--m:32px; --gap:24px}}
-@media (min-width:1200px){:root{--m:40px}}
+@media (min-width:900px){:root{--m:40px; --g:24px}}
 
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%; text-size-adjust:100%; scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); font-size:17px; line-height:1.55;
-  font-stretch:100%; font-weight:400; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale}
-@media (min-width:768px){body{font-size:18px}}
-img{display:block; max-width:100%; height:auto}
-a{color:inherit}
-a:focus-visible{outline:2px solid currentColor; outline-offset:3px}
-p{margin:0 0 1em}
-p:last-child{margin-bottom:0}
-.wordmark{font-stretch:125%; font-weight:600; text-transform:uppercase; letter-spacing:-.01em}
-
-/* ---------- HERO: dark studio, one lamp, one pool of light ---------- */
-.hero{position:relative; container-type:inline-size; min-height:100vh; min-height:100svh; background:#040506; color:#EDEDED;
-  overflow:hidden; display:flex; flex-direction:column; justify-content:space-between}
-.hero__title{position:relative; z-index:2; margin:0; padding:var(--m) var(--m) 0;
-  font-stretch:125%; font-weight:600; text-transform:uppercase; line-height:.84; letter-spacing:-.035em;
-  font-size:calc((100vw - 2 * var(--m)) / 4.82); font-size:calc((100cqw - 2 * var(--m)) / 4.82)}
-.hero__title span{display:block}
-@media (min-width:900px){
-  .hero__title{font-size:calc((100vw - 2 * var(--m)) / 9.40); font-size:calc((100cqw - 2 * var(--m)) / 9.40)}
-  .hero__title span{display:inline}
-}
-.hero__foot{position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center;
-  padding:0 var(--m) calc(var(--m) - 12px); font-size:12px; font-stretch:112.5%; font-weight:600; text-transform:uppercase; letter-spacing:.04em}
-.hero__foot > *{display:inline-flex; align-items:center; min-height:44px}
-.hero__foot a{text-decoration:none; gap:10px}
-.hero__foot a i{display:block; width:8px; height:8px; background:var(--lime)}
-
-.stage{position:absolute; inset:0; z-index:0; pointer-events:none}
-.stage img{position:absolute; left:50%; bottom:0; transform:translateX(-44%); max-width:none; height:auto;
-  width:min(212cqw, 125svh);
-  -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 22%);
-          mask-image:linear-gradient(to bottom, transparent 0, #000 22%)}
-@media (min-width:900px){
-  .stage img{width:min(100cqw, 160svh); transform:translateX(-50%);
-    -webkit-mask-image:linear-gradient(to bottom, transparent 0, #000 22%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
-    -webkit-mask-composite:source-in;
-            mask-image:linear-gradient(to bottom, transparent 0, #000 22%), linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
-            mask-composite:intersect}
-}
-@keyframes lampOn{0%{opacity:0}10%{opacity:.75}14%{opacity:.08}24%{opacity:.9}30%{opacity:.3}42%,100%{opacity:1}}
-.stage img{animation:lampOn 1.5s steps(1,end) .35s both}
-@media (prefers-reduced-motion:reduce){.stage img{animation:none}}
-
-/* ---------- SECTIONS ---------- */
-.content{padding:0 var(--m)}
-.sec{border-top:1px solid var(--line); padding:28px 0 56px}
-.sec:first-child{border-top:0}
-.sec__head{margin-bottom:24px}
-.sec__num{display:inline-block; background:var(--black); color:var(--lime); font-size:12px; line-height:1; font-stretch:112.5%;
-  font-weight:600; letter-spacing:.04em; padding:5px 6px 5px; margin-bottom:14px}
-.sec__title{margin:0; font-stretch:125%; font-weight:600; text-transform:uppercase; letter-spacing:-.02em; line-height:.95;
-  font-size:clamp(28px, 7.4vw, 52px)}
-.sec__sub{margin:12px 0 0; font-size:14px; line-height:1.4; color:var(--mute); max-width:30ch}
-.pill{display:inline-block; vertical-align:middle; margin:14px 0 0; background:var(--lime); color:var(--black); font-size:11px; line-height:1;
-  font-stretch:112.5%; font-weight:600; text-transform:uppercase; letter-spacing:.04em; padding:6px 8px}
-@media (min-width:900px){
-  .sec{display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--gap); padding:36px 0 96px}
-  .sec__head{grid-column:1 / 6; margin:0; padding-right:var(--gap); align-self:start; position:sticky; top:36px}
-  .sec__title{font-size:clamp(28px, 3.2vw, 46px)}
-  .sec__body{grid-column:6 / 13; max-width:780px}
-}
-
-.lead{font-stretch:112.5%; font-weight:500; letter-spacing:-.02em; line-height:1.14; font-size:clamp(24px, 6.2vw, 44px); margin:0 0 .5em}
-.lead:last-child{margin:0}
-.lead + .lead{color:var(--mute)}
-
-.rows{list-style:none; margin:0; padding:0; border-bottom:1px solid var(--line)}
-.rows li{position:relative; border-top:1px solid var(--line); padding:14px 0 15px 24px}
-.rows li::before{content:""; position:absolute; left:0; top:calc(14px + .58em); width:7px; height:7px; background:var(--ink)}
-.rows--todo li::before{background:transparent; border:1px solid var(--ink); width:9px; height:9px; top:calc(14px + .52em)}
-.say{font-stretch:125%; font-weight:600; letter-spacing:-.005em; font-size:.9em; white-space:nowrap}
-.say--wrap{white-space:normal}
-.outro{margin:28px 0 0; max-width:56ch}
-
-.beat{border-top:1px solid var(--line); padding:14px 0 22px}
-.beat:last-of-type{padding-bottom:0}
-.label{display:block; font-size:12px; line-height:1.2; font-stretch:112.5%; font-weight:600; text-transform:uppercase; letter-spacing:.04em;
-  color:var(--mute); margin:0 0 10px}
-
-/* reference links (external, not embedded) */
-.refs{margin:22px 0 26px; background:var(--dust); padding:14px 14px 6px}
-.refs ul{list-style:none; margin:0; padding:0}
-.refs li + li{border-top:1px solid var(--line)}
-.refs a{display:flex; justify-content:space-between; align-items:center; min-height:48px; text-decoration:none; font-weight:500}
-.refs a span{font-stretch:112.5%}
-.refs a:hover span{text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1px}
-.refs .label{margin-bottom:4px}
-.refs__note{font-size:15px; line-height:1.45; margin:6px 0 8px; max-width:56ch}
-
-/* ---------- COLOURS (Sicoer works) ---------- */
-.colors{margin-top:36px}
+body{font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.4;letter-spacing:-.01em;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
 figure{margin:0}
-.credit{display:block; font-size:12px; line-height:1.3; color:var(--mute); margin-top:8px}
-.work img{width:100%; max-width:560px; background:var(--dust)}
-.sets{display:grid; grid-auto-flow:column; grid-auto-columns:78%; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory;
-  margin:28px calc(-1 * var(--m)) 0; padding:0 var(--m) 4px; scroll-padding:0 var(--m); scrollbar-width:none}
-.sets::-webkit-scrollbar{display:none}
-.set{scroll-snap-align:start}
-.set__img{aspect-ratio:3/4; overflow:hidden; background:var(--dust)}
-.set__img img{width:100%; height:100%; object-fit:cover}
-.chips{display:flex; margin-top:12px}
-.chips i{display:block; width:28px; height:28px; background:var(--c)}
-.set__name{display:block; margin-top:10px; font-size:15px; line-height:1.3; font-stretch:112.5%; font-weight:600}
-@media (min-width:768px){
-  .sets{grid-auto-flow:row; grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-columns:auto; overflow:visible; margin:28px 0 0; padding:0; gap:var(--gap)}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.sym{display:none}
+
+/* typografia marki */
+.mi{font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;line-height:1.25}
+.ox{display:inline-block;flex:none;width:17px;height:8px;fill:currentColor;vertical-align:0}
+.lnk{display:inline-flex;gap:8px;align-items:center;padding:6px 0;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:background-size .4s var(--out)}
+.lnk:hover{background-size:0 1px;background-position:100% 100%}
+
+/* ---------- HERO: zdjęcie na czerni (kontra) ---------- */
+.hero{background:#000;color:#EDEDED;display:flex;flex-direction:column;container-type:inline-size}
+.hero__top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px var(--m) 16px}
+.hero__logo{display:block;width:104px;height:14.03px;fill:#EDEDED}
+.hero__top .mi{display:inline-flex;align-items:center;gap:8px}
+.hero__ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000}
+.hero__ph img{width:100%;height:100%;object-fit:cover;object-position:39% 50%}
+.hero__title{font-weight:600;text-transform:uppercase;line-height:.8;letter-spacing:-.045em;color:#EDEDED;
+  font-size:calc((100vw - 2 * var(--m)) / 4.6);font-size:calc((100cqw - 2 * var(--m)) / 4.6);padding:22px var(--m) 0;margin-left:-.04em}
+.hero__title span{display:block}
+.hero__foot{display:flex;justify-content:flex-end;padding:14px var(--m) 18px}
+@media (min-width:900px){
+  .hero{height:100svh;min-height:600px}
+  .hero__top{padding:22px var(--m) 20px}
+  .hero__logo{width:126px;height:17px}
+  .hero__ph{flex:1 1 auto;min-height:0;aspect-ratio:auto}
+  .hero__ph img{position:absolute;inset:0;object-position:42% 55%}
+  .hero__title{font-size:calc((100vw - 2 * var(--m)) / 8.9);font-size:min(calc((100cqw - 2 * var(--m)) / 8.9), 17svh);padding-top:26px}
+  .hero__title span{display:inline}
+  .hero__foot{padding:16px var(--m) 20px}
 }
 
-/* ---------- FOOTER ---------- */
-.foot{background:var(--black); color:#EDEDED; padding:28px var(--m) calc(var(--m) + env(safe-area-inset-bottom))}
-.foot__row{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px 24px}
-.foot__mark{font-stretch:125%; font-weight:600; text-transform:uppercase; letter-spacing:-.02em; line-height:.9;
-  font-size:clamp(28px, 8vw, 64px); margin:0}
-.foot__meta{display:flex; gap:24px; align-items:center; font-size:12px; font-stretch:112.5%; font-weight:600; text-transform:uppercase; letter-spacing:.04em}
-.foot__meta a{text-decoration:none; display:inline-flex; align-items:center; gap:10px; min-height:44px}
-.foot__meta a i{display:block; width:8px; height:8px; background:var(--lime)}
+/* ---------- SEKCJE na jasnym tle ---------- */
+.sec{padding:52px var(--m) 64px;border-top:1px solid var(--dl)}
+.content>.sec:first-child{border-top:0}
+.sec__head{margin-bottom:28px}
+.num{display:inline-block;height:22px;min-width:28px;padding:0 6px;margin-bottom:18px;background:var(--lime);color:var(--ink);
+  font-size:11px;font-weight:600;letter-spacing:.05em;line-height:22px;text-align:center}
+.sec__title{display:flex;align-items:baseline;gap:.24em;font-weight:500;font-size:clamp(30px,3vw,48px);line-height:1;letter-spacing:-.035em}
+.eyes{flex:none;height:.52em;width:auto;fill:currentColor}
+.sec__sub{margin-top:14px;font-size:15px;line-height:1.4;color:var(--mute);max-width:32ch}
+
+.lead{font-size:clamp(17px,1.25vw,22px);line-height:1.4;letter-spacing:-.02em;max-width:40ch}
+.thesis{font-weight:600;text-transform:uppercase;font-size:clamp(30px,4.2vw,68px);line-height:1.24;letter-spacing:-.03em}
+/* belka w negatywie dosunięta do lewej krawędzi */
+.neg{margin-left:calc(-1 * var(--m));padding-right:var(--m)}
+.neg span{background:var(--black);color:var(--paper);padding:.06em .2em .02em var(--m);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sec--idea .thesis{margin-bottom:28px}
+
+/* karty Mat Dust bez obrysu */
+.card{--bg:var(--dust);background:var(--dust);border-radius:var(--r);padding:16px}
+.card + .card{margin-top:var(--g)}
+.badge{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:4px;background:var(--white);color:var(--ink);
+  font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;margin-bottom:12px}
+
+/* wiersze: kreska 1 px jako separator */
+.rows{border-bottom:1px solid var(--dl)}
+.rows li{position:relative;border-top:1px solid var(--dl);padding:14px 0 15px 22px;font-size:clamp(16px,1.1vw,18px);line-height:1.45}
+.rows li::before{content:"";position:absolute;left:0;top:calc(14px + .62em);width:7px;height:7px;background:var(--ink)}
+.rows--todo li::before{width:9px;height:9px;top:calc(14px + .55em);background:transparent;box-shadow:inset 0 0 0 1px var(--ink)}
+.card .rows{border-bottom:0}
+.card .rows li:first-child{border-top:0;padding-top:6px}
+.card .rows li:first-child::before{top:calc(6px + .62em)}
+
+/* hasła marki w negatywie */
+.say{font-weight:600;font-size:.86em;letter-spacing:0;background:var(--ink);color:var(--bg);padding:.12em .3em .06em;border-radius:2px;white-space:nowrap;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.say--wrap{white-space:normal}
+
+/* ---------- KOLORY: prace Sicoera ---------- */
+.colors{margin-top:40px}
+.label{display:block;font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.credit{display:block;font-size:12px;line-height:1.3;color:var(--mute);margin-top:8px}
+.work{max-width:560px}
+.work img{width:100%;height:auto;border-radius:var(--r);background:var(--dust)}
+.sets{display:grid;grid-auto-flow:column;grid-auto-columns:76%;gap:var(--g);overflow-x:auto;scroll-snap-type:x mandatory;
+  margin:var(--g) calc(-1 * var(--m)) 0;padding:0 var(--m) 4px;scroll-padding:0 var(--m);scrollbar-width:none}
+.sets::-webkit-scrollbar{display:none}
+.set{scroll-snap-align:start;background:var(--dust);border-radius:var(--r);padding:8px 8px 14px}
+.set__img{aspect-ratio:3/4;overflow:hidden;border-radius:4px;background:var(--white)}
+.set__img img{width:100%;height:100%;object-fit:cover}
+.set figcaption{padding:0 6px}
+.chips{display:flex;margin-top:14px}
+.chips i{display:block;width:24px;height:24px;background:var(--c)}
+.set__name{display:block;margin-top:12px;font-size:15px;line-height:1.3;font-weight:600}
+@media (min-width:768px){
+  .sets{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;margin:var(--g) 0 0;padding:0}
+}
+
+/* ---------- WIDEO ---------- */
+.card p{font-size:clamp(16px,1.1vw,18px);line-height:1.5;max-width:62ch}
+.refs{margin-top:20px}
+.refs .label{margin-bottom:8px}
+.refs__note{font-size:15px;line-height:1.45;margin:0 0 12px;max-width:56ch}
+.refs ul{background:var(--white);border-radius:var(--r);padding:0 14px}
+.refs li + li{border-top:1px solid var(--dl)}
+.refs a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;font-weight:500;font-size:15px}
+.refs a svg{flex:none;width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5;transition:transform .3s var(--out)}
+.refs a:hover svg{transform:translate(2px,-2px)}
+.refs a:hover span{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.sec--etapy .refs{margin-top:var(--g)}
+.sec--etapy .refs.card{margin-top:24px}
+
+/* ---------- ZAMKNIĘCIE ---------- */
+.outro{margin-top:32px;font-weight:500;font-size:clamp(20px,1.7vw,28px);line-height:1.25;letter-spacing:-.025em;max-width:30ch}
+
+/* ---------- STOPKA ---------- */
+.foot{border-top:1px solid var(--dl);padding:20px var(--m) 0;overflow:hidden}
+.foot__row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px}
+.foot__row span{display:inline-flex;align-items:center;gap:8px}
+.foot__logo{display:block;width:100%;height:auto;fill:var(--ink);margin:40px 0 var(--m)}
+
+/* ---------- DESKTOP: nagłówek po lewej, treść od 5. kolumny ---------- */
+@media (min-width:900px){
+  .sec{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);padding:72px var(--m) 104px}
+  .sec__head{grid-column:1/5;margin:0;padding-right:var(--g);align-self:start;position:sticky;top:32px}
+  .sec__body{grid-column:5/12}
+  .sec--idea .sec__head{position:static;grid-row:1}
+  .sec--idea .thesis{grid-column:1/-1;grid-row:2;margin:56px 0 32px calc(-1 * var(--m))}
+  .sec--idea .lead{grid-column:5/12;grid-row:3}
+  .card{padding:24px}
+  .foot__logo{margin-top:72px}
+}
 </style>
 </head>
 <body>
+<svg class="sym" aria-hidden="true">
+<symbol id="logo" viewBox="0 0 215 29"><path d="M115.319 21.4142H129.407L126.496 28.7737H101.976L112.967 0H123.175L115.319 21.4142Z"/><path d="M214.03 0L213.113 2.44959L211.644 6.92136H195.038L193.595 10.8256H208.71L206.571 16.7628H191.426L189.51 21.8416H206.514L203.818 28.7737H177.03L187.798 0H214.03Z"/><path d="M151.485 0L140.717 28.7737H130.433L141.201 0H151.485Z"/><path d="M177.665 12.2731L174.969 19.4782H159.881L156.401 28.7737H146.72L157.378 0H182.928L180.232 7.20511H164.477L162.656 12.2731H177.665Z"/><path d="M107.475 7.19075H98.078L90.0285 28.7737H79.6882L87.7378 7.19432H77.1515L79.87 0H110.194L107.475 7.19075Z"/><path d="M74.4043 0L72.8974 28.7737H63.3598L64.2004 11.5655L53.2998 28.7737H42.4901L62.2732 0H74.4043Z"/><path d="M49.0166 0L38.0971 28.7737H28.8208L35.5868 11.1668L22.9332 28.7737H15.3343L16.0764 11.0914L9.32171 28.7737H0L11.0407 0H24.3341L23.7776 14.5754L34.1518 0H49.0166Z"/></symbol>
+<symbol id="eyes" viewBox="0 0 204 111"><path d="M155.944 66.7256L188.871 96.0532L178.725 107.444L144.569 77.0213L118.952 100.236L108.719 88.9241L133.115 66.8201L108.766 45.1178L118.92 33.7349L144.482 56.5164L192.85 12.7021L203.09 24.0063L155.944 66.7256Z"/><path d="M85.5368 53.2089L77.6357 49.3962L71.8064 83.2691H58.8796L62.7238 58.9909L51.0415 83.2691H41.0766L38.0596 58.9909L33.4355 83.2691H20.9813C27.0627 91.4144 36.4605 97.0152 47.355 97.8424C57.0442 98.5671 66.4419 95.487 73.8231 89.1457C81.1963 82.8044 85.6628 73.9659 86.3954 64.2609C86.679 60.5112 86.3718 56.8167 85.5289 53.2089H85.5368ZM20.6032 82.7807L29.418 39.1713H46.2915L49.4267 59.6447L59.6122 40.6916L34.5384 28.584C33.2622 29.1906 32.0097 29.8523 30.7966 30.6164C21.0286 36.745 14.6794 47.2614 13.8129 58.7546C13.1354 67.6561 15.7507 76.0534 20.6032 82.7886V82.7807ZM99.1411 65.2219C97.1639 91.3199 75.0913 111.179 49.277 110.73C48.316 110.714 47.3549 110.667 46.3938 110.596C19.3585 108.548 -0.973078 84.8525 1.07505 57.7856C2.15426 43.5511 9.46453 30.4352 20.8395 21.967L0.736328 12.262L6.28995 0.737305L96.0059 44.0632C96.0059 44.0632 96.7227 45.7962 96.9196 46.4106C98.8811 52.4841 99.6216 58.8176 99.1411 65.2298V65.2219Z"/></symbol>
+<symbol id="ox" viewBox="0 0 211 100"><g stroke="none"><circle cx="50" cy="50" r="50"/><polygon points="111,0 124.36,0 211,86.64 211,100 197.64,100 111,13.36"/><polygon points="211,0 211,13.36 124.36,100 111,100 111,86.64 197.64,0"/></g></symbol>
+</svg>
 
 <header class="hero" id="top">
-  <h1 class="hero__title"><span>Matlife</span> <span>×&nbsp;Sicoer</span></h1>
-  <div class="stage">
-    <img src="img/scena-sicoer-x-matlife-2048.webp?v=6" srcset="img/scena-sicoer-x-matlife-1280.webp?v=6 1280w, img/scena-sicoer-x-matlife-2048.webp?v=6 2048w" sizes="(min-width:900px) 100vw, 300vw"
-         width="2048" height="1158" fetchpriority="high" decoding="async"
-         alt="Ciemne studio w miękkim chłodnym świetle: zawodnik w białym rozwiązanym kimonie stoi tyłem z rozłożonymi ramionami, a obok przykucnięty writer w czarnej bluzie z kapturem i białym logo MATLIFE na plecach maluje sprayem tag SICOER na plecach kimona, tuż pod kołnierzem; na nogawce kimona mała czaszka w kominiarce">
+  <div class="hero__top">
+    <svg class="hero__logo" viewBox="0 0 215 29" role="img" aria-label="MatLife"><use href="#logo"/></svg>
+    <span class="mi"><svg class="ox" viewBox="0 0 211 100" aria-hidden="true"><use href="#ox"/></svg>Koncepcja kolaboracji</span>
   </div>
+  <figure class="hero__ph">
+    <img src="img/scena-sicoer-x-matlife-2048.webp?v=6" srcset="img/scena-sicoer-x-matlife-1280.webp?v=6 1280w, img/scena-sicoer-x-matlife-2048.webp?v=6 2048w" sizes="(max-width:899px) 225vw, 100vw"
+         width="2048" height="1158" fetchpriority="high" decoding="async"
+         alt="Ciemne studio w miękkim chłodnym świetle: zawodnik w białym rozwiązanym kimonie stoi tyłem z rozłożonymi ramionami, a obok przykucnięty writer w czarnej bluzie z kapturem i białym logo MATLIFE na plecach maluje sprayem tag SICOER na plecach kimona, tuż pod kołnierzem; na nogawce kimona mała czaszka w kominiarce">
+  </figure>
+  <h1 class="hero__title"><span>Matlife</span> <span>× Sicoer</span></h1>
   <div class="hero__foot">
-    <span>Koncepcja kolaboracji</span>
-    <a href="#idea"><i aria-hidden="true"></i>01—06 ↓</a>
+    <a class="lnk mi" href="#idea">01—06 ↓</a>
   </div>
 </header>
 
 <main class="content">
 
-  <section class="sec" id="idea" aria-labelledby="h-idea">
+  <section class="sec sec--idea" id="idea" aria-labelledby="h-idea">
     <div class="sec__head">
-      <span class="sec__num">01</span>
-      <h2 class="sec__title" id="h-idea">Idea</h2>
+      <span class="num">01</span>
+      <h2 class="sec__title" id="h-idea"><svg class="eyes" viewBox="0 0 204 111" aria-hidden="true"><use href="#eyes"/></svg>Idea</h2>
     </div>
-    <div class="sec__body">
-      <p class="lead">MatLife łączy matę i ulicę.</p>
-      <p class="lead">W kolaboracji z Tobą chcemy przenieść to połączenie na litery: typografia marki spotyka Twoje ręczne pismo, spray i tag.</p>
-    </div>
+    <p class="thesis neg"><span>MatLife łączy matę i ulicę.</span></p>
+    <p class="lead">W kolaboracji z Tobą chcemy przenieść to połączenie na litery: typografia marki spotyka Twoje ręczne pismo, spray i tag.</p>
   </section>
 
   <section class="sec" id="zakres" aria-labelledby="h-zakres">
     <div class="sec__head">
-      <span class="sec__num">02</span>
-      <h2 class="sec__title" id="h-zakres">Zakres współpracy</h2>
-      <span class="pill">Pierwszy etap: napisy</span>
+      <span class="num">02</span>
+      <h2 class="sec__title" id="h-zakres"><svg class="eyes" viewBox="0 0 204 111" aria-hidden="true"><use href="#eyes"/></svg>Zakres współpracy</h2>
     </div>
     <div class="sec__body">
-      <ul class="rows">
-        <li>Napisy marki, każdy w dwóch wersjach, sprayem i tagiem: <span class="say">MATLIFE</span> / <span class="say">RESPECT THE GRIND</span> / <span class="say">FIGHTWEAR</span> / <span class="say">FROM THE STREETS</span> / <span class="say">EST2019</span></li>
-        <li>Oczy z logo MatLife (sygnet: M w kole + ×), również sprayem i tagiem. Wzór prześlemy.</li>
-        <li>2–3 wersje każdego napisu, żeby było z czego wybrać.</li>
-        <li>Czarne na białym, matowym tle, spray na arkuszach A3 lub kartonach. Wystarczą skany 600 dpi albo oryginalne arkusze, które zeskanujemy sami.</li>
-        <li>Z tych elementów przygotujemy po naszej stronie układy na produktach. Koncepcję wideo chcielibyśmy rozwijać razem z Tobą.</li>
-      </ul>
+      <div class="card">
+        <span class="badge">Pierwszy etap: napisy</span>
+        <ul class="rows">
+          <li>Napisy marki, każdy w dwóch wersjach, sprayem i tagiem: <span class="say">MATLIFE</span> / <span class="say">RESPECT THE GRIND</span> / <span class="say">FIGHTWEAR</span> / <span class="say">FROM THE STREETS</span> / <span class="say">EST2019</span></li>
+          <li>Oczy z logo MatLife (sygnet: M w kole + ×), również sprayem i tagiem. Wzór prześlemy.</li>
+          <li>2–3 wersje każdego napisu, żeby było z czego wybrać.</li>
+          <li>Czarne na białym, matowym tle, spray na arkuszach A3 lub kartonach. Wystarczą skany 600 dpi albo oryginalne arkusze, które zeskanujemy sami.</li>
+          <li>Z tych elementów przygotujemy po naszej stronie układy na produktach. Koncepcję wideo chcielibyśmy rozwijać razem z Tobą.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <section class="sec" id="kolekcja" aria-labelledby="h-kolekcja">
     <div class="sec__head">
-      <span class="sec__num">03</span>
-      <h2 class="sec__title" id="h-kolekcja">Kolekcja</h2>
+      <span class="num">03</span>
+      <h2 class="sec__title" id="h-kolekcja"><svg class="eyes" viewBox="0 0 204 111" aria-hidden="true"><use href="#eyes"/></svg>Kolekcja</h2>
     </div>
     <div class="sec__body">
       <ul class="rows">
@@ -207,11 +233,11 @@ figure{margin:0}
         <li>Kimono z dużym napisem <span class="say">MATLIFE</span> na plecach, od mankietu do mankietu. Napis haftowany, a na jego środku print z uproszczonymi oczami czaszki, wyglądający jak spray.</li>
         <li>Typografia pomocnicza i mikroukłady typograficzne z elementami graffiti i Twoimi tagami.</li>
         <li>Proste plakaty z hasłem <span class="say say--wrap">FIGHTWEAR FROM THE STREETS</span> lub <span class="say">FROM THE STREETS</span>.</li>
-        <li>Seria limitowana, ok. 10 egzemplarzy, z ręcznie malowanymi elementami, np. czaszką.</li>
+        <li>Seria limitowana, ok.&nbsp;10 egzemplarzy, z ręcznie malowanymi elementami, np. czaszką.</li>
       </ul>
 
       <div class="colors" aria-labelledby="h-kolory">
-        <span class="label" id="h-kolory">Kolory z Twoich prac</span>
+        <span class="label" id="h-kolory">Kolory z Twoich prac</span>
         <figure class="work">
           <img src="img/sicoer-realizacje-kolory.webp" width="683" height="698" loading="lazy" decoding="async"
                alt="Cztery obrazy Sicoera w drewnianych ramach na białej ścianie: kobalt, błękit, pomarańcz, róż, krem i turkus z gestami sprayu">
@@ -253,50 +279,50 @@ figure{margin:0}
 
   <section class="sec" id="wideo" aria-labelledby="h-wideo">
     <div class="sec__head">
-      <span class="sec__num">04</span>
-      <h2 class="sec__title" id="h-wideo">Wideo</h2>
+      <span class="num">04</span>
+      <h2 class="sec__title" id="h-wideo"><svg class="eyes" viewBox="0 0 204 111" aria-hidden="true"><use href="#eyes"/></svg>Wideo</h2>
       <p class="sec__sub">Zapowiedź kolaboracji, realizowana w trakcie produkcji kolekcji.</p>
     </div>
     <div class="sec__body">
-      <div class="beat">
-        <span class="label">Początek</span>
-        <p>Ciemne studio, jedna lampa nad modelem i chłodny krąg światła na podłodze (referencje poniżej). Na początku nie wiadomo, co powstaje: widać tylko zbliżenia sprayu, faktury tkaniny i fragmentów liter. Słychać puszkę i marker, a lektor luźno opowiada o pomyśle: „Wiesz, stary, chcemy pocisnąć coś grubego, bez kolorowania i rzeczy na siłę, czysty styl, surowe, bezkompromisowe printy, wzory…”. Z każdym ujęciem widać więcej.</p>
+      <div class="card">
+        <span class="badge">Początek</span>
+        <p>Ciemne studio, jedna lampa nad modelem i chłodny krąg światła na podłodze (referencje poniżej). Na początku nie wiadomo, co powstaje: widać tylko zbliżenia sprayu, faktury tkaniny i fragmentów liter. Słychać puszkę i marker, a lektor luźno opowiada o pomyśle: „Wiesz, stary, chcemy pocisnąć coś grubego, bez kolorowania i rzeczy na siłę, czysty styl, surowe, bezkompromisowe printy, wzory…”. Z każdym ujęciem widać więcej.</p>
         <div class="refs">
           <span class="label">Referencje</span>
           <ul>
-            <li><a href="https://i.pinimg.com/736x/f4/19/31/f419318757a4e65d6c6d4a8a8d79539f.jpg" target="_blank" rel="noopener noreferrer"><span>referencja światła 1</span><b aria-hidden="true">↗</b></a></li>
-            <li><a href="https://i.pinimg.com/1200x/53/01/5a/53015a37d8a9b71ed5603430e20df4f3.jpg" target="_blank" rel="noopener noreferrer"><span>referencja światła 2</span><b aria-hidden="true">↗</b></a></li>
-            <li><a href="https://i.pinimg.com/736x/a2/9f/f0/a29ff08973cd8ac24493e1da45950d20.jpg" target="_blank" rel="noopener noreferrer"><span>referencja światła 3</span><b aria-hidden="true">↗</b></a></li>
+            <li><a href="https://i.pinimg.com/736x/f4/19/31/f419318757a4e65d6c6d4a8a8d79539f.jpg" target="_blank" rel="noopener noreferrer"><span>referencja światła 1</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></li>
+            <li><a href="https://i.pinimg.com/1200x/53/01/5a/53015a37d8a9b71ed5603430e20df4f3.jpg" target="_blank" rel="noopener noreferrer"><span>referencja światła 2</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></li>
+            <li><a href="https://i.pinimg.com/736x/a2/9f/f0/a29ff08973cd8ac24493e1da45950d20.jpg" target="_blank" rel="noopener noreferrer"><span>referencja światła 3</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></li>
           </ul>
         </div>
       </div>
-      <div class="beat">
-        <span class="label">Koniec</span>
+      <div class="card">
+        <span class="badge">Koniec</span>
         <p>Przy ostatniej kwestii („…coś bez kompromisu, z ulicy, w twoim stylu, mordo”) pojawia się sekundowa przebitka na miasto: mur z napisem <span class="say">FROM THE STREETS</span>. Wracamy do studia i widać całość: model w kimonie z dużym napisem <span class="say">MATLIFE</span>, świeżo namalowanym sprayem. Na podłodze szybko dodajesz prostą czaszkę i swój tag. Kadr z góry: model powoli wychodzi z kadru, a na podłodze zostaje <span class="say say--wrap">MATLIFE FROM THE STREETS</span>. Na koniec nazwa kolekcji i <span class="say">COMING SOON 2027</span>.</p>
       </div>
-      <div class="beat">
-        <span class="label">Drugi klip</span>
+      <div class="card">
+        <span class="badge">Drugi klip</span>
         <p>Na później: proces od malowania formatki, przez krojenie i szycie, po mur z <span class="say">FROM THE STREETS</span>.</p>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="kolejne-etapy" aria-labelledby="h-kolejne-etapy">
+  <section class="sec sec--etapy" id="kolejne-etapy" aria-labelledby="h-kolejne-etapy">
     <div class="sec__head">
-      <span class="sec__num">05</span>
-      <h2 class="sec__title" id="h-kolejne-etapy">Kolejne etapy</h2>
+      <span class="num">05</span>
+      <h2 class="sec__title" id="h-kolejne-etapy"><svg class="eyes" viewBox="0 0 204 111" aria-hidden="true"><use href="#eyes"/></svg>Kolejne etapy</h2>
     </div>
     <div class="sec__body">
       <ul class="rows">
         <li>Ekspozycja kolekcji: rashguardy i kimona w rzędzie, każdy w osobnym świetle, jak w wideo.</li>
         <li>Alfabet A–Z i 0–9 w Twoim stylu (spray, marker, cienkopis), na podstawie którego powstanie font. Font może później trafić także do Twojej sprzedaży.</li>
       </ul>
-      <div class="refs">
-        <span class="label">Referencje</span>
+      <div class="refs card">
+        <span class="badge">Referencje</span>
         <p class="refs__note">Dwa warianty ekspozycji: rzeczy zawieszone w świetle z góry albo ustawione na postumentach podświetlonych od dołu.</p>
         <ul>
-          <li><a href="https://i.pinimg.com/736x/de/1b/39/de1b395fd683996f64d13c9caf59e53a.jpg" target="_blank" rel="noopener noreferrer"><span>referencja ekspozycji 1</span><b aria-hidden="true">↗</b></a></li>
-          <li><a href="https://i.pinimg.com/1200x/7b/94/0f/7b940fa174e29994dabd443be93eb8ba.jpg" target="_blank" rel="noopener noreferrer"><span>referencja ekspozycji 2</span><b aria-hidden="true">↗</b></a></li>
+          <li><a href="https://i.pinimg.com/736x/de/1b/39/de1b395fd683996f64d13c9caf59e53a.jpg" target="_blank" rel="noopener noreferrer"><span>referencja ekspozycji 1</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></li>
+          <li><a href="https://i.pinimg.com/1200x/7b/94/0f/7b940fa174e29994dabd443be93eb8ba.jpg" target="_blank" rel="noopener noreferrer"><span>referencja ekspozycji 2</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></li>
         </ul>
       </div>
     </div>
@@ -304,8 +330,8 @@ figure{margin:0}
 
   <section class="sec" id="do-ustalenia" aria-labelledby="h-do-ustalenia">
     <div class="sec__head">
-      <span class="sec__num">06</span>
-      <h2 class="sec__title" id="h-do-ustalenia">Do wspólnego ustalenia</h2>
+      <span class="num">06</span>
+      <h2 class="sec__title" id="h-do-ustalenia"><svg class="eyes" viewBox="0 0 204 111" aria-hidden="true"><use href="#eyes"/></svg>Do wspólnego ustalenia</h2>
     </div>
     <div class="sec__body">
       <ul class="rows rows--todo">
@@ -322,13 +348,11 @@ figure{margin:0}
 </main>
 
 <footer class="foot">
-  <div class="foot__row">
-    <p class="foot__mark">Matlife × Sicoer</p>
-    <div class="foot__meta">
-      <span>Koncepcja kolaboracji</span>
-      <a href="#top"><i aria-hidden="true"></i>Na górę ↑</a>
-    </div>
+  <div class="foot__row mi">
+    <span>Matlife × Sicoer <svg class="ox" viewBox="0 0 211 100" aria-hidden="true"><use href="#ox"/></svg> Koncepcja kolaboracji</span>
+    <a class="lnk" href="#top">Na górę ↑</a>
   </div>
+  <svg class="foot__logo" viewBox="0 0 215 29" role="img" aria-label="MatLife"><use href="#logo"/></svg>
 </footer>
 
 </body>

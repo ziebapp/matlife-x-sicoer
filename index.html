@@ -11,7 +11,7 @@
 <meta property="og:title" content="MATLIFE × SICOER">
 <meta property="og:description" content="Koncepcja kolaboracji">
 <meta property="og:url" content="https://ziebapp.github.io/matlife-x-sicoer/">
-<meta property="og:image" content="https://ziebapp.github.io/matlife-x-sicoer/img/og-7.jpg">
+<meta property="og:image" content="https://ziebapp.github.io/matlife-x-sicoer/img/og-8.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -55,35 +55,38 @@ figure{margin:0}
 
 /* ---------- HERO: zdjęcie na czerni (kontra) ---------- */
 .hero{background:#000;color:#EDEDED;display:flex;flex-direction:column;container-type:inline-size}
-.hero__top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px var(--m) 16px}
+.hero__top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px var(--m) 16px;white-space:nowrap}
+.hero__nav{padding:3px 0}
 .hero__logo{display:block;width:104px;height:14.03px;fill:#EDEDED}
 .hero__top .mi{display:inline-flex;align-items:center;gap:8px}
 .hero__ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#000}
 .hero__ph img{width:100%;height:100%;object-fit:cover;object-position:39% 50%}
 .hero__title{font-weight:600;text-transform:uppercase;line-height:.8;letter-spacing:-.045em;color:#EDEDED;
-  font-size:calc((100vw - 2 * var(--m)) / 4.6);font-size:calc((100cqw - 2 * var(--m)) / 4.6);padding:22px var(--m) 0;margin-left:-.04em}
+  font-size:calc((100vw - 2 * var(--m)) / 4.6);font-size:calc((100cqw - 2 * var(--m)) / 4.6);padding:22px var(--m) 20px;margin-left:-.04em}
 .hero__title span{display:block}
-.hero__foot{display:flex;justify-content:flex-end;padding:14px var(--m) 18px}
+/* węższe niż 390 px: mniejszy odstęp i logo skalowane proporcjonalnie, fonty bez zmian */
+@media (max-width:389px){.hero__top{gap:4px}.hero__logo{width:88px;height:11.87px}}
 @media (min-width:900px){
   .hero{height:100svh;min-height:600px}
-  .hero__top{padding:22px var(--m) 20px}
+  .hero__top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);padding:22px var(--m) 20px}
+  .hero__label{grid-column:5/12}
+  .hero__nav{grid-column:12/13;justify-self:end}
   .hero__logo{width:126px;height:17px}
   .hero__ph{flex:1 1 auto;min-height:0;aspect-ratio:auto}
-  .hero__ph img{position:absolute;inset:0;object-position:42% 55%}
-  .hero__title{font-size:calc((100vw - 2 * var(--m)) / 8.9);font-size:min(calc((100cqw - 2 * var(--m)) / 8.9), 17svh);padding-top:26px}
+  .hero__ph img{position:absolute;inset:0;object-position:42% 62%}
+  .hero__title{font-size:calc((100vw - 2 * var(--m)) / 8.9);font-size:min(calc((100cqw - 2 * var(--m)) / 8.9), 17svh);padding:26px var(--m) 34px}
   .hero__title span{display:inline}
-  .hero__foot{padding:16px var(--m) 20px}
 }
 
 /* ---------- SEKCJE na jasnym tle ---------- */
 .sec{padding:52px var(--m) 64px;border-top:1px solid var(--dl)}
 .content>.sec:first-child{border-top:0}
-.sec__head{margin-bottom:28px}
-.num{display:inline-block;height:22px;min-width:28px;padding:0 6px;margin-bottom:18px;background:var(--lime);color:var(--ink);
+.sec__head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:28px}
+.num{flex:none;position:relative;top:-7px;display:inline-block;height:22px;min-width:28px;padding:0 6px;background:var(--lime);color:var(--ink);
   font-size:11px;font-weight:600;letter-spacing:.05em;line-height:22px;text-align:center}
-.sec__title{display:flex;align-items:baseline;gap:.24em;font-weight:500;font-size:clamp(30px,3vw,48px);line-height:1;letter-spacing:-.035em}
+.sec__title{min-width:0;display:flex;align-items:baseline;gap:.24em;font-weight:500;font-size:clamp(30px,3vw,48px);line-height:1;letter-spacing:-.035em}
 .eyes{flex:none;height:.52em;width:auto;fill:currentColor}
-.sec__sub{margin-top:14px;font-size:15px;line-height:1.4;color:var(--mute);max-width:32ch}
+.sec__sub{margin:-14px 0 28px;font-size:15px;line-height:1.4;color:var(--mute);max-width:32ch}
 
 .lead{font-size:clamp(17px,1.25vw,22px);line-height:1.4;letter-spacing:-.02em;max-width:40ch}
 .thesis{font-weight:600;text-transform:uppercase;font-size:clamp(30px,4.2vw,68px);line-height:1.24;letter-spacing:-.03em}
@@ -158,10 +161,11 @@ figure{margin:0}
 /* ---------- DESKTOP: nagłówek po lewej, treść od 5. kolumny ---------- */
 @media (min-width:900px){
   .sec{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);padding:72px var(--m) 104px}
-  .sec__head{grid-column:1/5;margin:0;padding-right:var(--g);align-self:start;position:sticky;top:32px}
+  .sec__head{grid-column:1/-1;margin:0 0 56px}
+  .sec__sub{grid-column:1/5;margin:0;padding-right:var(--g)}
   .sec__body{grid-column:5/12}
-  .sec--idea .sec__head{position:static;grid-row:1}
-  .sec--idea .thesis{grid-column:1/-1;grid-row:2;margin:56px 0 32px calc(-1 * var(--m))}
+  .sec--idea .sec__head{grid-row:1}
+  .sec--idea .thesis{grid-column:1/-1;grid-row:2;margin:0 0 32px calc(-1 * var(--m))}
   .sec--idea .lead{grid-column:5/12;grid-row:3}
   .card{padding:24px}
   .foot__logo{margin-top:72px}
@@ -178,7 +182,8 @@ figure{margin:0}
 <header class="hero" id="top">
   <div class="hero__top">
     <svg class="hero__logo" viewBox="0 0 215 29" role="img" aria-label="MatLife"><use href="#logo"/></svg>
-    <span class="mi"><svg class="ox" viewBox="0 0 211 100" aria-hidden="true"><use href="#ox"/></svg>Koncepcja kolaboracji</span>
+    <span class="mi hero__label"><svg class="ox" viewBox="0 0 211 100" aria-hidden="true"><use href="#ox"/></svg>Koncepcja kolaboracji</span>
+    <a class="lnk mi hero__nav" href="#idea">01–06 ↓</a>
   </div>
   <figure class="hero__ph">
     <img src="img/scena-sicoer-x-matlife-2048.webp?v=6" srcset="img/scena-sicoer-x-matlife-1280.webp?v=6 1280w, img/scena-sicoer-x-matlife-2048.webp?v=6 2048w" sizes="(max-width:899px) 225vw, 100vw"
@@ -186,17 +191,14 @@ figure{margin:0}
          alt="Ciemne studio w miękkim chłodnym świetle: zawodnik w białym rozwiązanym kimonie stoi tyłem z rozłożonymi ramionami, a obok przykucnięty writer w czarnej bluzie z kapturem i białym logo MATLIFE na plecach maluje sprayem tag SICOER na plecach kimona, tuż pod kołnierzem; na nogawce kimona mała czaszka w kominiarce">
   </figure>
   <h1 class="hero__title"><span>Matlife</span> <span>× Sicoer</span></h1>
-  <div class="hero__foot">
-    <a class="lnk mi" href="#idea">01—06 ↓</a>
-  </div>
 </header>
 
 <main class="content">
 
   <section class="sec sec--idea" id="idea" aria-labelledby="h-idea">
     <div class="sec__head">
-      <span class="num">01</span>
       <h2 class="sec__title" id="h-idea"><svg class="eyes" viewBox="0 0 204 111" aria-hidden="true"><use href="#eyes"/></svg>Idea</h2>
+      <span class="num">01</span>
     </div>
     <p class="thesis neg"><span>MatLife łączy matę i ulicę.</span></p>
     <p class="lead">W kolaboracji z Tobą chcemy przenieść to połączenie na litery: typografia marki spotyka Twoje ręczne pismo, spray i tag.</p>
@@ -204,8 +206,8 @@ figure{margin:0}
 
   <section class="sec" id="zakres" aria-labelledby="h-zakres">
     <div class="sec__head">
-      <span class="num">02</span>
       <h2 class="sec__title" id="h-zakres"><svg class="eyes" viewBox="0 0 204 111" aria-hidden="true"><use href="#eyes"/></svg>Zakres współpracy</h2>
+      <span class="num">02</span>
     </div>
     <div class="sec__body">
       <div class="card">
@@ -223,8 +225,8 @@ figure{margin:0}
 
   <section class="sec" id="kolekcja" aria-labelledby="h-kolekcja">
     <div class="sec__head">
-      <span class="num">03</span>
       <h2 class="sec__title" id="h-kolekcja"><svg class="eyes" viewBox="0 0 204 111" aria-hidden="true"><use href="#eyes"/></svg>Kolekcja</h2>
+      <span class="num">03</span>
     </div>
     <div class="sec__body">
       <ul class="rows">
@@ -279,10 +281,10 @@ figure{margin:0}
 
   <section class="sec" id="wideo" aria-labelledby="h-wideo">
     <div class="sec__head">
-      <span class="num">04</span>
       <h2 class="sec__title" id="h-wideo"><svg class="eyes" viewBox="0 0 204 111" aria-hidden="true"><use href="#eyes"/></svg>Wideo</h2>
-      <p class="sec__sub">Zapowiedź kolaboracji, realizowana w trakcie produkcji kolekcji.</p>
+      <span class="num">04</span>
     </div>
+    <p class="sec__sub">Zapowiedź kolaboracji, realizowana w trakcie produkcji kolekcji.</p>
     <div class="sec__body">
       <div class="card">
         <span class="badge">Początek</span>
@@ -309,8 +311,8 @@ figure{margin:0}
 
   <section class="sec sec--etapy" id="kolejne-etapy" aria-labelledby="h-kolejne-etapy">
     <div class="sec__head">
-      <span class="num">05</span>
       <h2 class="sec__title" id="h-kolejne-etapy"><svg class="eyes" viewBox="0 0 204 111" aria-hidden="true"><use href="#eyes"/></svg>Kolejne etapy</h2>
+      <span class="num">05</span>
     </div>
     <div class="sec__body">
       <ul class="rows">
@@ -330,8 +332,8 @@ figure{margin:0}
 
   <section class="sec" id="do-ustalenia" aria-labelledby="h-do-ustalenia">
     <div class="sec__head">
-      <span class="num">06</span>
       <h2 class="sec__title" id="h-do-ustalenia"><svg class="eyes" viewBox="0 0 204 111" aria-hidden="true"><use href="#eyes"/></svg>Do wspólnego ustalenia</h2>
+      <span class="num">06</span>
     </div>
     <div class="sec__body">
       <ul class="rows rows--todo">
